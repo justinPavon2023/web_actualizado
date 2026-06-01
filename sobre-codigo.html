@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyW Motorepuestos | Sobre el código</title>
+    <meta name="description" content="Información técnica y créditos del proyecto.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+
+    <div id="scroll-progress"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div id="toast-container"></div>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo hover-target">
+        <img src="assets/images/pyw.png" alt="PyW Logo">
+        <span>PyW</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="hover-target">Inicio</a>
+        <a href="conocenos.html" class="hover-target">Conócenos</a>
+        <a href="sobre-codigo.html" class="hover-target">Sobre el código</a>
+        <a href="estadisticas.html" class="hover-target">Estadísticas</a>
+    </div>
+    <div class="nav-actions">
+        <button id="theme-toggle" class="hover-target" aria-label="Cambiar Tema">
+            <i class="fas fa-sun"></i>
+        </button>
+        <button class="btn-cart hover-target" id="btnAbrirCarrito">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="badge pop-anim">0</span>
+        </button>
+        <div class="menu-toggle hover-target" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section id="sobre-codigo" class="container section-padding section-scroll">
+        <div class="text-center fade-up-scroll">
+            <h2 class="section-title">Sobre el código</h2>
+            <div class="title-line"></div>
+            <p class="pyw-intro-text mt-4">En esta sección describimos cómo está estructurado el código, quiénes participaron en su desarrollo y un breve mensaje de cierre.</p>
+        </div>
+
+        <div class="code-info-vertical mt-4 fade-up-scroll delay-1">
+            <div class="code-section hover-target">
+                <h3>Estructura del proyecto</h3>
+                <div class="code-box">
+                    <p>El proyecto está dividido en un frontend estático (HTML/CSS/JS), una pequeña app React dentro de my-component y un servidor Express (`server.js`) para autenticación y APIs. Los activos multimedia se encuentran en `assets/`.</p>
+                    <p>Desde el inicio decidimos separar funciones y contenido por página: `index.html` para el catálogo y ventas, `conocenos.html` para la ubicación y la historia, `sobre-codigo.html` para documentación técnica, y `estadisticas.html` para las métricas. Esto hace que cada producto, sección y comportamiento tenga su propio espacio, y que el usuario pueda navegar sin distracciones.</p>
+                    <p>En JavaScript mantenemos un arreglo de productos con todas las propiedades necesarias y usamos funciones claras como `renderProductos`, `renderBestSellers`, `agregarAlCarrito` y `actualizarCarritoUI`. La misma lógica nos permite calcular las estadísticas y generar las tarjetas de ventas de forma ordenada.</p>
+                </div>
+            </div>
+            <div class="code-section hover-target">
+                <h3>Roles del equipo</h3>
+                <div class="code-box">
+                    <p><strong>Justin, el codificador_1</strong>, fue el encargado de dar vida al modelo de esta página: cómo se vería, qué información iría en cada área y cómo estaría distribuida. Definió las jerarquías visuales, el ritmo entre secciones, la disposición de los títulos y cómo deberían aparecer los textos para que el contenido sea fácil de leer y navegar.</p>
+                    <p>Justin también se encargó de que el catálogo se sintiera como una experiencia concreta: si el usuario desea ver solo productos, el catálogo muestra solo eso; si quiere estadísticas, hay un apartado exclusivo. En este trabajo se pensó en la adaptación de clases CSS, las tarjetas y los efectos que hacen que cada bloque parezca independiente pero parte de un mismo sitio.</p>
+                    <p><strong>Adonis, el codificador_2</strong>, fue el encargado de agregar funciones de colores, la ubicación de la zona, y de separar cada información de esta página para que el usuario, o sea tú, pueda disfrutar entre lo que quieres ver y lo que no. Si quieres catálogo, solo será catálogo; si quieres conocer la empresa, hay un apartado para ti; si quieres estadísticas, hay un espacio dedicado a los datos.</p>
+                    <p>Adonis trabajó con los detalles de UI, las tarjetas, los contrastes de color y la organización del menú. Su aporte permitió que las secciones se sintieran bien delimitadas y que la navegación sea clara: cada ruta, cada botón y cada bloque del contenido tiene un propósito definido.</p>
+                    <p><strong>Isabella, la Tester</strong>, fue la encargada de probar cómo un usuario viajaría por el sitio. Revisó la experiencia como una persona real: qué notaba primero, qué secciones resultaban confusas, qué elementos debían resaltarse mejor y cómo cambiaba el flujo cuando se usaba el carrito o el mapa.</p>
+                    <p>Gracias a sus pruebas, la página evolucionó para ser más intuitiva. Notó detalles que otros no vieron, como la necesidad de botones más visibles, mensajes más claros y una estructura de información que no dejara al usuario perdido. Su trabajo ayudó a pulir tanto el diseño como la lógica de interacción.</p>
+                </div>
+            </div>
+            <div class="code-section hover-target">
+                <h3>Reflexión</h3>
+                <div class="code-box">
+                    <p>Programar de esta manera ha significado trabajar con responsabilidad en cada capa: HTML para la estructura, CSS para la presentación y JS para la experiencia dinámica. La idea fue separar cada módulo para que el sitio no dependa de un solo bloque monolítico, sino de muchas piezas pequeñas y claras.</p>
+                    <p>Al separar cada producto, diseñar las estadísticas y preparar secciones dedicadas, se consigue un flujo de usuario más limpio. El proceso de iteración fue constante: escribir código, revisar comportamiento, añadir ajustes y verificar que el resultado siguiera la lógica de “mostrar solo lo que necesitas”.</p>
+                    <p>El resultado es una página más organizada, con una ruta clara hacia cada propósito, ya sea ver el catálogo, conocer la empresa o explorar datos. Cada decisión de código estuvo pensada para que la experiencia sea útil, rápida y agradable.</p>
+                    <p>Tú también puedes ayudarnos. Deja un comentario sobre qué agregar, mejorar o cambiar; tu opinión no será descartada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="suggestion-card fade-up-scroll delay-2">
+            <div class="suggestion-header">
+                <div class="suggestion-avatar"><i class="fas fa-comments"></i></div>
+                <div>
+                    <h3>Tu también puedes ayudarnos</h3>
+                    <p class="suggestion-note">Escribe una sugerencia y envíala directamente a nuestro WhatsApp.</p>
+                </div>
+            </div>
+            <textarea id="suggestionText" class="suggestion-textarea" placeholder="Escribe aquí tu sugerencia..."></textarea>
+            <div class="suggestion-footer">
+                <span class="suggestion-note">Tu opinión nos ayuda a mejorar la siguiente versión.</span>
+                <button type="button" id="whatsappSuggestionBtn" class="whatsapp-send-btn hover-target" aria-label="Enviar sugerencia por WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer section-padding pb-0 section-scroll">
+    <div class="container text-center fade-up-scroll">
+        <img src="assets/images/pyw.png" width="80" alt="PyW" class="mb-2 hover-target grayscale-hover floating-anim">
+        <h3 class="mb-2 text-primary">PyW Motorepuestos</h3>
+        <p class="text-muted">Managua, barrio costa rica.</p>
+        <p>&copy; 2026 Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

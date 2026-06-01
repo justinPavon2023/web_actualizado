@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyW Motorepuestos | Conócenos</title>
+    <meta name="description" content="Acerca de PyW Motorepuestos.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+
+    <div id="scroll-progress"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div id="toast-container"></div>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo hover-target">
+        <img src="assets/images/pyw.png" alt="PyW Logo">
+        <span>PyW</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="hover-target">Inicio</a>
+        <a href="conocenos.html" class="hover-target">Conócenos</a>
+        <a href="sobre-codigo.html" class="hover-target">Sobre el código</a>
+        <a href="estadisticas.html" class="hover-target">Estadísticas</a>
+    </div>
+    <div class="nav-actions">
+        <button id="theme-toggle" class="hover-target" aria-label="Cambiar Tema">
+            <i class="fas fa-sun"></i>
+        </button>
+        <button class="btn-cart hover-target" id="btnAbrirCarrito">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="badge pop-anim">0</span>
+        </button>
+        <div class="menu-toggle hover-target" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section id="conocenos" class="container section-padding section-scroll">
+        <div class="text-center fade-up-scroll">
+            <h2 class="section-title">Conócenos</h2>
+            <div class="title-line"></div>
+            <p class="pyw-intro-text mt-4">Soluciones integrales para que nunca dejes de rodar. En PyW Motorepuestos somos el punto de encuentro para mecánicos y apasionados de las motos.</p>
+        </div>
+
+        <div class="pyw-grid mt-4 fade-up-scroll delay-1">
+            <div class="pyw-card-3d module-card hover-target">
+                <div class="pyw-icon-wrapper">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Amplio Inventario</h3>
+                <p>Desde partes de motor hasta sistemas eléctricos completos. Piezas originales y genéricas de alta gama.</p>
+            </div>
+            <div class="pyw-card-3d module-card hover-target">
+                <div class="pyw-icon-wrapper">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Asesoría Mecánica</h3>
+                <p>¿No sabes qué pieza lleva tu moto? Nuestro equipo técnico te ayuda a identificar el repuesto exacto.</p>
+            </div>
+            <div class="pyw-card-3d module-card hover-target">
+                <div class="pyw-icon-wrapper">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <h3>Accesorios y Lujos</h3>
+                <p>Personaliza tu vehículo con iluminación LED, defensas, cascos y equipamiento de seguridad.</p>
+            </div>
+        </div>
+
+        <div class="pyw-mvv-grid mt-5 fade-up-scroll delay-2">
+            <div class="pyw-mvv-card hover-target">
+                <i class="fas fa-bullseye"></i>
+                <h3>Misión</h3>
+                <p>Proveer componentes de alta calidad asegurando el máximo rendimiento y seguridad para todos los motociclistas.</p>
+            </div>
+            <div class="pyw-mvv-card hover-target">
+                <i class="fas fa-eye"></i>
+                <h3>Visión</h3>
+                <p>Ser el distribuidor líder de repuestos a nivel regional, destacando por nuestra innovación, inventario y confiabilidad.</p>
+            </div>
+            <div class="pyw-mvv-card hover-target">
+                <i class="fas fa-gem"></i>
+                <h3>Valores</h3>
+                <p>Pasión por el motor, compromiso con la calidad, transparencia en cada venta y excelencia en atención al cliente.</p>
+            </div>
+        </div>
+
+        <div class="location-card mt-5 fade-up-scroll delay-3">
+            <div class="location-content">
+                <h3>Encuéntranos en nuestra tienda ubicada en el BO. Costa Rica</h3>
+                <p>Visítanos para asesoría personalizada, repuestos originales y un servicio técnico comprometido con tu moto. Aquí puedes ver la ubicación exacta y planificar tu llegada.</p>
+            </div>
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps?q=12.1474692,-86.2392888&z=19&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer section-padding pb-0 section-scroll">
+    <div class="container text-center fade-up-scroll">
+        <img src="assets/images/pyw.png" width="80" alt="PyW" class="mb-2 hover-target grayscale-hover floating-anim">
+        <h3 class="mb-2 text-primary">PyW Motorepuestos</h3>
+        <p class="text-muted">Managua, barrio costa rica.</p>
+        <p>&copy; 2026 Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

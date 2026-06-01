@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyW Motorepuestos | Estadísticas</title>
+    <meta name="description" content="Estadísticas de los productos más vendidos.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+
+    <div id="scroll-progress"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div id="toast-container"></div>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo hover-target">
+        <img src="assets/images/pyw.png" alt="PyW Logo">
+        <span>PyW</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="hover-target">Inicio</a>
+        <a href="conocenos.html" class="hover-target">Conócenos</a>
+        <a href="sobre-codigo.html" class="hover-target">Sobre el código</a>
+        <a href="estadisticas.html" class="hover-target">Estadísticas</a>
+    </div>
+    <div class="nav-actions">
+        <button id="theme-toggle" class="hover-target" aria-label="Cambiar Tema">
+            <i class="fas fa-sun"></i>
+        </button>
+        <button class="btn-cart hover-target" id="btnAbrirCarrito">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="badge pop-anim">0</span>
+        </button>
+        <div class="menu-toggle hover-target" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="container section-padding section-scroll">
+        <div class="text-center fade-up-scroll">
+            <h2 class="section-title">Estadísticas de ventas</h2>
+            <div class="title-line"></div>
+            <p class="pyw-intro-text mt-4">Analiza el comportamiento de los productos más vendidos y toma decisiones informadas para tu próxima compra o promoción.</p>
+        </div>
+
+        <div class="chart-card mt-4 fade-up-scroll delay-1">
+            <canvas id="salesChart" width="800" height="450"></canvas>
+        </div>
+
+        <div class="product-preview-card mt-4 fade-up-scroll delay-2" id="productPreviewCard">
+            <div class="preview-image">
+                <img id="previewImage" src="assets/images/pyw.png" alt="Selecciona un producto" />
+            </div>
+            <div class="preview-content">
+                <h3 id="previewName">Pasa el cursor sobre una barra</h3>
+                <p id="previewPrice">Aquí verás el producto y su precio en tiempo real.</p>
+            </div>
+        </div>
+
+        <div id="productDetails" class="details-panel mt-5 fade-up-scroll delay-3 hidden">
+            <div class="details-card">
+                <div class="details-top">
+                    <div class="details-img-wrap">
+                        <img id="detailImage" src="assets/images/pyw.png" alt="Imagen del producto" />
+                    </div>
+                    <div class="details-main">
+                        <h3 id="detailName">Nombre del producto</h3>
+                        <p id="detailPrice">Precio</p>
+                    </div>
+                </div>
+                <h3 id="detailRankTitle" class="mt-4">El producto más vendido</h3>
+                <p id="detailSummary">Aquí aparecerá un análisis detallado del producto según su posición en el ranking de ventas y por qué puede ser una buena opción.</p>
+                <h3 class="mt-5">Su función</h3>
+                <p id="detailFunction">Explicación del producto, su uso real en la moto y los problemas que suele resolver.</p>
+            </div>
+        </div>
+
+        <div class="analysis-card mt-5 fade-up-scroll delay-4">
+            <h3>Análisis de resultados</h3>
+            <p>Estos números muestran qué piezas tuvieron mayor preferencia en las compras recientes de PyW. Un volumen alto de ventas refleja demanda real y confianza del cliente: los productos más vendidos son los que actualmente mueven el mercado y pueden indicar qué segmentos requieren mayor stock o pueden ser promocionados con mayor fuerza. Si eres usuario, puedes elegir priorizar estos productos para compras seguras, o explorar la categoría menos vendida si buscas diferenciación y menor competencia.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer section-padding pb-0 section-scroll">
+    <div class="container text-center fade-up-scroll">
+        <img src="assets/images/pyw.png" width="80" alt="PyW" class="mb-2 hover-target grayscale-hover floating-anim">
+        <h3 class="mb-2 text-primary">PyW Motorepuestos</h3>
+        <p class="text-muted">Managua, barrio costa rica.</p>
+        <p>&copy; 2026 Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const products = [
+        {
+            nombre: 'Bombillos LED',
+            img: 'assets/bombillos.png',
+            precio: 'S/ 250',
+            ventas: 128,
+            descripcion: 'Bombillos LED de alto brillo diseñados para motocicletas. Aumentan la visibilidad nocturna y reducen el consumo eléctrico mientras mantienen una luz más estable y duradera.',
+            funcion: 'Iluminan el camino y mejoran la seguridad en la noche. Si tu moto tiene faros tenues, parpadeos o batería sobrecargada, estos bombillos son una mejora inmediata.'
+        },
+        {
+            nombre: 'Pastillas de Freno',
+            img: 'assets/pastillasfrenos.png',
+            precio: 'S/ 180',
+            ventas: 110,
+            descripcion: 'Pastillas de freno de compuesto premium con alto agarre y resistencia a temperaturas elevadas para frenadas más seguras.',
+            funcion: 'Ofrecen un frenado más firme y constante. Si sientes vibración, ruido o pérdida de eficacia al frenar, reemplazarlas es clave para la seguridad.'
+        },
+        {
+            nombre: 'Discos de Freno',
+            img: 'assets/discosfrenos.png',
+            precio: 'S/ 600',
+            ventas: 94,
+            descripcion: 'Discos de freno con acabado anti-corrosión y diseño ventilado para una disipación de calor eficiente.',
+            funcion: 'Mejoran la respuesta del sistema de frenado. Son ideales cuando los discos viejos generan vibraciones, se deforman o pierden capacidad de frenado.'
+        },
+        {
+            nombre: 'Kit de Clutch',
+            img: 'assets/clutch.png',
+            precio: 'S/ 980',
+            ventas: 99,
+            descripcion: 'Kit de clutch completo con discos y muelle reforzado para cambios más suaves y transmisión fiable.',
+            funcion: 'Permite un acople correcto del motor y una conducción más responsiva. Es la mejor actualización cuando sientes desgaste en el embrague o dificultad al cambiar de marcha.'
+        },
+        {
+            nombre: 'CDI Racing',
+            img: 'assets/CDI.png',
+            precio: 'S/ 400',
+            ventas: 83,
+            descripcion: 'CDI de alto rendimiento para motocicletas, optimizado para mejorar la respuesta del encendido y entregar mayor potencia en aceleración.',
+            funcion: 'Aumenta la precisión de encendido y potencia del motor. Se recomienda para motos que necesiten mejor aceleración al salir o mayor estabilidad en revoluciones altas.'
+        },
+        {
+            nombre: 'Amortiguadores Pro',
+            img: 'assets/amoritguadores.png',
+            precio: 'S/ 1250',
+            ventas: 85,
+            descripcion: 'Amortiguadores de alto rendimiento con ajuste de rebote para un viaje más controlado y cómodo en todo tipo de superficie.',
+            funcion: 'Absorben mejor las irregularidades del camino y mejoran la estabilidad. Son ideales si la moto rebota en baches o se siente inestable en curvas.'
+        }
+    ];
+
+    const productsSorted = products.slice().sort((a, b) => b.ventas - a.ventas);
+
+    const data = {
+        labels: productsSorted.map(product => product.nombre),
+        datasets: [{
+            label: 'Ventas',
+            data: productsSorted.map(product => product.ventas),
+            backgroundColor: ['rgba(0, 150, 136, 0.85)', 'rgba(255, 193, 7, 0.85)', 'rgba(33, 150, 243, 0.85)', 'rgba(156, 39, 176, 0.85)', 'rgba(244, 67, 54, 0.85)', 'rgba(255, 87, 34, 0.85)'],
+            borderColor: ['#009688', '#FFC107', '#2196F3', '#9C27B0', '#F44336', '#FF5722'],
+            borderWidth: 1
+        }]
+    };
+
+    const updatePreview = product => {
+        const previewImage = document.getElementById('previewImage');
+        const previewName = document.getElementById('previewName');
+        const previewPrice = document.getElementById('previewPrice');
+        if (!previewImage || !previewName || !previewPrice) return;
+
+        previewImage.src = product.img;
+        previewImage.alt = product.nombre;
+        previewName.textContent = product.nombre;
+        previewPrice.textContent = `Precio aproximado: ${product.precio}`;
+    };
+
+    const getRankTitle = index => {
+        if (index === 0) return 'El producto más vendido';
+        if (index === 1) return 'El segundo producto más vendido';
+        if (index === 2) return 'El tercer producto más vendido';
+        return `El producto en el puesto ${index + 1} de ventas`;
+    };
+
+    const showDetail = (product, rankIndex) => {
+        const detailSection = document.getElementById('productDetails');
+        const detailImage = document.getElementById('detailImage');
+        const detailName = document.getElementById('detailName');
+        const detailPrice = document.getElementById('detailPrice');
+        const detailRankTitle = document.getElementById('detailRankTitle');
+        const detailSummary = document.getElementById('detailSummary');
+        const detailFunction = document.getElementById('detailFunction');
+
+        if (!detailSection || !detailImage || !detailName || !detailPrice || !detailRankTitle || !detailSummary || !detailFunction) return;
+
+        detailSection.classList.remove('hidden');
+        detailImage.src = product.img;
+        detailImage.alt = product.nombre;
+        detailName.textContent = product.nombre;
+        detailPrice.textContent = `Precio estimado: ${product.precio}`;
+        detailRankTitle.textContent = getRankTitle(rankIndex);
+        detailSummary.textContent = `Con ${product.ventas} ventas, este producto destaca dentro del ranking de PyW. Es una opción sólida para quienes buscan equilibrio entre calidad y demanda real.`;
+        detailFunction.textContent = product.funcion;
+    };
+
+    window.addEventListener('load', () => {
+        const ctx = document.getElementById('salesChart');
+        if (!ctx) return;
+
+        new Chart(ctx, {
+            type: 'bar',
+            data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: context => ` ${context.parsed.y} compras`
+                        }
+                    }
+                },
+                onHover: (event, activeElements) => {
+                    if (activeElements.length) {
+                        const hoveredIndex = activeElements[0].index;
+                        updatePreview(productsSorted[hoveredIndex]);
+                    }
+                },
+                onClick: (event, activeElements) => {
+                    if (activeElements.length) {
+                        const clickedIndex = activeElements[0].index;
+                        showDetail(productsSorted[clickedIndex], clickedIndex);
+                        document.getElementById('productDetails')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Unidades vendidas' } },
+                    x: { title: { display: true, text: 'Productos' } }
+                }
+            }
+        });
+    });
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
