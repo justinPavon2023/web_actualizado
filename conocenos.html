@@ -95,9 +95,26 @@
             <div class="location-content">
                 <h3>Encuéntranos en nuestra tienda ubicada en el BO. Costa Rica</h3>
                 <p>Visítanos para asesoría personalizada, repuestos originales y un servicio técnico comprometido con tu moto. Aquí puedes ver la ubicación exacta y planificar tu llegada.</p>
+                <div class="route-card">
+                    <div class="route-card-header">
+                        <div>
+                            <h4>Geolocalizador de ruta</h4>
+                            <p>Usa tu ubicación actual para trazar la ruta hasta la tienda y ver un tiempo estimado de llegada.</p>
+                        </div>
+                        <button id="findRouteBtn" class="btn-primary hover-target">Usar mi ubicación</button>
+                    </div>
+                    <div class="route-info">
+                        <span id="routeDistance">Distancia estimada: --</span>
+                        <span id="routeEta">Tiempo aproximado: --</span>
+                    </div>
+                    <div class="route-actions">
+                        <button id="openMapsRouteBtn" class="btn-secondary hidden hover-target">Abrir ruta en Maps</button>
+                        <span id="routeStatus" class="route-status">Presiona el botón para iniciar la geolocalización.</span>
+                    </div>
+                </div>
             </div>
             <div class="map-frame">
-                <iframe src="https://www.google.com/maps?q=12.1474692,-86.2392888&z=19&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe id="routeMapFrame" src="https://www.google.com/maps?q=12.1474692,-86.2392888&z=19&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>

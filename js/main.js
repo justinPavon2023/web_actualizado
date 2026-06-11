@@ -79,6 +79,127 @@ document.addEventListener('DOMContentLoaded', () => {
     function removeHoverEffect() { cursorRing.classList.remove('hover'); }
     refreshHoverTargets(); // Llamada inicial
 
+    function initFaqToggle() {
+        const faqRows = qsa('.faq-question-row');
+        if (faqRows.length === 0) return;
+        faqRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const targetId = row.dataset.answer;
+                const answerRow = el(targetId);
+                if (!answerRow) return;
+                const allAnswers = qsa('.faq-answer-row');
+                allAnswers.forEach(r => {
+                    if (r.id !== targetId) r.classList.add('hidden');
+                });
+                const icon = row.querySelector('.faq-icon');
+                if (answerRow.classList.contains('hidden')) {
+                    answerRow.classList.remove('hidden');
+                    if (icon) icon.textContent = '−';
+                } else {
+                    answerRow.classList.add('hidden');
+                    if (icon) icon.textContent = '+';
+                }
+                faqRows.forEach(r => {
+                    const iconEl = r.querySelector('.faq-icon');
+                    if (iconEl && r.dataset.answer !== targetId) iconEl.textContent = '+';
+                });
+            });
+        });
+    }
+    function initTeamAccordion() {
+        const triggers = qsa('.team-trigger');
+        if (triggers.length === 0) return;
+        triggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const targetId = trigger.dataset.target;
+                const detail = el(targetId);
+                if (!detail) return;
+                const allDetails = qsa('.team-detail');
+                allDetails.forEach(d => {
+                    if (d.id !== targetId) d.classList.add('hidden');
+                });
+                const allIcons = qsa('.team-icon');
+                allIcons.forEach(icon => icon.textContent = '+');
+                const icon = trigger.querySelector('.team-icon');
+                if (detail.classList.contains('hidden')) {
+                    detail.classList.remove('hidden');
+                    if (icon) icon.textContent = '−';
+                } else {
+                    detail.classList.add('hidden');
+                    if (icon) icon.textContent = '+';
+                }
+            });
+        });
+    }
+
+    function initRouteLocator() {
+        const findRouteBtn = el('findRouteBtn');
+        const openMapsRouteBtn = el('openMapsRouteBtn');
+        const routeDistance = el('routeDistance');
+        const routeEta = el('routeEta');
+        const routeStatus = el('routeStatus');
+        const routeMapFrame = el('routeMapFrame');
+        const destLat = 12.1474692;
+        const destLng = -86.2392888;
+
+        if (!findRouteBtn || !routeDistance || !routeEta || !routeStatus || !routeMapFrame) return;
+
+        function toRad(value) {
+            return value * Math.PI / 180;
+        }
+
+        function getDistanceKm(lat1, lng1, lat2, lng2) {
+            const R = 6371;
+            const dLat = toRad(lat2 - lat1);
+            const dLng = toRad(lng2 - lng1);
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function formatMinutes(mins) {
+            if (mins < 60) return `${mins} min`;
+            const hours = Math.floor(mins / 60);
+            const minutes = mins % 60;
+            return `${hours} h ${minutes} min`;
+        }
+
+        function updateRouteFrame(lat, lng) {
+            const url = `https://www.google.com/maps/dir/${lat},${lng}/${destLat},${destLng}`;
+            if (openMapsRouteBtn) {
+                openMapsRouteBtn.classList.remove('hidden');
+                openMapsRouteBtn.onclick = () => window.open(url, '_blank');
+            }
+        }
+
+        findRouteBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                routeStatus.textContent = 'Tu navegador no admite geolocalización.';
+                return;
+            }
+            routeStatus.textContent = 'Obteniendo ubicación...';
+            navigator.geolocation.getCurrentPosition((position) => {
+                const { latitude, longitude } = position.coords;
+                const distance = getDistanceKm(latitude, longitude, destLat, destLng);
+                const estimatedMinutes = Math.ceil((distance / 30) * 60);
+                routeDistance.textContent = `Distancia estimada: ${distance.toFixed(1)} km`;
+                routeEta.textContent = `Tiempo aproximado: ${formatMinutes(estimatedMinutes)}`;
+                routeStatus.textContent = 'Ruta calculada desde tu ubicación. Usa el botón para abrir Google Maps.';
+                updateRouteFrame(latitude, longitude);
+            }, (error) => {
+                routeStatus.textContent = 'No se pudo obtener tu ubicación. Verifica permisos y vuelve a intentar.';
+            }, {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            });
+        });
+    }
+
+    initFaqToggle();
+    initTeamAccordion();
+    initRouteLocator();
+
     // Movimiento del cursor (solo si los elementos existen)
     if (cursorDot && cursorRing) {
         window.addEventListener('mousemove', (e) => {

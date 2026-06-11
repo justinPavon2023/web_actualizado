@@ -51,22 +51,70 @@
 
         <div class="code-info-vertical mt-4 fade-up-scroll delay-1">
             <div class="code-section hover-target">
-                <h3>Estructura del proyecto</h3>
-                <div class="code-box">
-                    <p>El proyecto está dividido en un frontend estático (HTML/CSS/JS), una pequeña app React dentro de my-component y un servidor Express (`server.js`) para autenticación y APIs. Los activos multimedia se encuentran en `assets/`.</p>
-                    <p>Desde el inicio decidimos separar funciones y contenido por página: `index.html` para el catálogo y ventas, `conocenos.html` para la ubicación y la historia, `sobre-codigo.html` para documentación técnica, y `estadisticas.html` para las métricas. Esto hace que cada producto, sección y comportamiento tenga su propio espacio, y que el usuario pueda navegar sin distracciones.</p>
-                    <p>En JavaScript mantenemos un arreglo de productos con todas las propiedades necesarias y usamos funciones claras como `renderProductos`, `renderBestSellers`, `agregarAlCarrito` y `actualizarCarritoUI`. La misma lógica nos permite calcular las estadísticas y generar las tarjetas de ventas de forma ordenada.</p>
+                <h3>Preguntas frecuentes</h3>
+                <div class="code-box faq-box">
+                    <table class="faq-table">
+                        <tbody>
+                            <tr class="faq-question-row" data-answer="faqA1">
+                                <td>¿Cuáles son los métodos de pago?</td>
+                                <td class="faq-icon">+</td>
+                            </tr>
+                            <tr id="faqA1" class="faq-answer-row hidden">
+                                <td colspan="2">1. Los métodos de pago son únicamente en efectivo, por el momento no contamos con tarjeta.</td>
+                            </tr>
+                            <tr class="faq-question-row" data-answer="faqA2">
+                                <td>¿Hacen envíos a departamentos o solo local?</td>
+                                <td class="faq-icon">+</td>
+                            </tr>
+                            <tr id="faqA2" class="faq-answer-row hidden">
+                                <td colspan="2">2. Los envíos son solamente local por el momento ya que solo tenemos una tienda.</td>
+                            </tr>
+                            <tr class="faq-question-row" data-answer="faqA3">
+                                <td>¿Cuánto tiempo tarda en procesarse el pedido por WhatsApp?</td>
+                                <td class="faq-icon">+</td>
+                            </tr>
+                            <tr id="faqA3" class="faq-answer-row hidden">
+                                <td colspan="2">3. Un pedido por WhatsApp tarda al menos unos minutos que es lo que se tarda en leer cada cliente y atenderlo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="code-section hover-target">
                 <h3>Roles del equipo</h3>
                 <div class="code-box">
-                    <p><strong>Justin, el codificador_1</strong>, fue el encargado de dar vida al modelo de esta página: cómo se vería, qué información iría en cada área y cómo estaría distribuida. Definió las jerarquías visuales, el ritmo entre secciones, la disposición de los títulos y cómo deberían aparecer los textos para que el contenido sea fácil de leer y navegar.</p>
-                    <p>Justin también se encargó de que el catálogo se sintiera como una experiencia concreta: si el usuario desea ver solo productos, el catálogo muestra solo eso; si quiere estadísticas, hay un apartado exclusivo. En este trabajo se pensó en la adaptación de clases CSS, las tarjetas y los efectos que hacen que cada bloque parezca independiente pero parte de un mismo sitio.</p>
-                    <p><strong>Adonis, el codificador_2</strong>, fue el encargado de agregar funciones de colores, la ubicación de la zona, y de separar cada información de esta página para que el usuario, o sea tú, pueda disfrutar entre lo que quieres ver y lo que no. Si quieres catálogo, solo será catálogo; si quieres conocer la empresa, hay un apartado para ti; si quieres estadísticas, hay un espacio dedicado a los datos.</p>
-                    <p>Adonis trabajó con los detalles de UI, las tarjetas, los contrastes de color y la organización del menú. Su aporte permitió que las secciones se sintieran bien delimitadas y que la navegación sea clara: cada ruta, cada botón y cada bloque del contenido tiene un propósito definido.</p>
-                    <p><strong>Isabella, la Tester</strong>, fue la encargada de probar cómo un usuario viajaría por el sitio. Revisó la experiencia como una persona real: qué notaba primero, qué secciones resultaban confusas, qué elementos debían resaltarse mejor y cómo cambiaba el flujo cuando se usaba el carrito o el mapa.</p>
-                    <p>Gracias a sus pruebas, la página evolucionó para ser más intuitiva. Notó detalles que otros no vieron, como la necesidad de botones más visibles, mensajes más claros y una estructura de información que no dejara al usuario perdido. Su trabajo ayudó a pulir tanto el diseño como la lógica de interacción.</p>
+                    <div class="team-accordion">
+                        <div class="team-item">
+                            <button type="button" class="team-trigger" data-target="role-justin">
+                                <span><i class="fas fa-tools team-role-icon"></i> Justin - codificador_1</span>
+                                <span class="team-icon">+</span>
+                            </button>
+                            <div id="role-justin" class="team-detail hidden">
+                                <p><strong>Justin, el codificador_1</strong>, fue el encargado de dar vida al modelo de esta página: cómo se vería, qué información iría en cada área y cómo estaría distribuida. Definió las jerarquías visuales, el ritmo entre secciones, la disposición de los títulos y cómo deberían aparecer los textos para que el contenido sea fácil de leer y navegar.</p>
+                                <p>Justin también se encargó de que el catálogo se sintiera como una experiencia concreta: si el usuario desea ver solo productos, el catálogo muestra solo eso; si quiere estadísticas, hay un apartado exclusivo. En este trabajo se pensó en la adaptación de clases CSS, las tarjetas y los efectos que hacen que cada bloque parezca independiente pero parte de un mismo sitio.</p>
+                            </div>
+                        </div>
+                        <div class="team-item">
+                            <button type="button" class="team-trigger" data-target="role-adonis">
+                                <span><i class="fas fa-tools team-role-icon"></i> Adonis - codificador_2</span>
+                                <span class="team-icon">+</span>
+                            </button>
+                            <div id="role-adonis" class="team-detail hidden">
+                                <p><strong>Adonis, el codificador_2</strong>, fue el encargado de agregar funciones de colores, la ubicación de la zona, y de separar cada información de esta página para que el usuario, o sea tú, pueda disfrutar entre lo que quieres ver y lo que no. Si quieres catálogo, solo será catálogo; si quieres conocer la empresa, hay un apartado para ti; si quieres estadísticas, hay un espacio dedicado a los datos.</p>
+                                <p>Adonis trabajó con los detalles de UI, las tarjetas, los contrastes de color y la organización del menú. Su aporte permitió que las secciones se sintieran bien delimitadas y que la navegación sea clara: cada ruta, cada botón y cada bloque del contenido tiene un propósito definido.</p>
+                            </div>
+                        </div>
+                        <div class="team-item">
+                            <button type="button" class="team-trigger" data-target="role-isabella">
+                                <span><i class="fas fa-magnifying-glass team-role-icon"></i> Isabella - Tester</span>
+                                <span class="team-icon">+</span>
+                            </button>
+                            <div id="role-isabella" class="team-detail hidden">
+                                <p><strong>Isabella, la Tester</strong>, fue la encargada de probar cómo un usuario viajaría por el sitio. Revisó la experiencia como una persona real: qué notaba primero, qué secciones resultaban confusas, qué elementos debían resaltarse mejor y cómo cambiaba el flujo cuando se usaba el carrito o el mapa.</p>
+                                <p>Gracias a sus pruebas, la página evolucionó para ser más intuitiva. Notó detalles que otros no vieron, como la necesidad de botones más visibles, mensajes más claros y una estructura de información que no dejara al usuario perdido. Su trabajo ayudó a pulir tanto el diseño como la lógica de interacción.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="code-section hover-target">
